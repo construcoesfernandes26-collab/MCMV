@@ -98,15 +98,40 @@ footer{background:var(--m);color:var(--i);padding:48px 24px 100px;font-size:15px
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .lk{display:inline-block;margin-top:14px;font:700 15px Montserrat,sans-serif;color:var(--m);text-decoration:none;border-bottom:2px solid var(--d);padding-bottom:2px;transition:color .2s,border-color .2s}.lk:hover{color:#8a6a2c}
 #f label[hidden]{display:none!important}@keyframes fi{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:no-preference){#f label.sw{animation:fi .35s both}}
+.vp{position:absolute;right:16px;top:84px;z-index:3;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(11,28,48,.55);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px);transition:background-color .25s,transform .25s}.vp:hover{background:var(--d);color:var(--m)}.vp:active{transform:scale(.92)}.vp .i-play,.vp.is-paused .i-pause{display:none}.vp.is-paused .i-play{display:block}.vp[hidden]{display:none}
+.facts .w>a.cl{display:none}
+@media(max-width:700px){
+.facts{padding:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.facts .w{display:flex;grid-template-columns:none;gap:0;width:max-content;max-width:none;margin:0;padding:0;animation:mq 26s linear infinite;will-change:transform}
+.facts .w>a,.facts .w>a.cl{display:flex;flex:none;align-items:baseline;gap:9px;margin:0;padding:17px 0 17px 26px;border-radius:0;white-space:nowrap;font-size:16px}
+.facts .w>a::before{display:none}
+.facts .w>a::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--d);margin-left:26px;align-self:center;flex:none}
+.facts b{display:inline;font-size:18px}
+.facts i{display:none}
+.facts .w>a:hover{background:none;transform:none}
+.facts:active .w{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.facts{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.facts .w{animation:none;will-change:auto}.facts .w>a.cl{display:none}}
+@media(max-width:700px){
+.scroller{scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:0}
+.scroller::-webkit-scrollbar{display:none}
+.scroller figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.scroller figure img{height:auto;aspect-ratio:5/4;width:100%}
+#projetos .row{justify-content:center;flex-wrap:nowrap;gap:12px;margin-top:18px}
+#projetos .row .ghost{flex:1 1 0;max-width:170px;padding:14px 12px}
+#projetos .note{text-align:center;margin-left:auto;margin-right:auto;max-width:34ch}}
+@media(max-width:700px){footer>.w>img{display:block;margin:0 auto 20px}}
+.vp,.vp[hidden]{display:none!important}
 </style></head><body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a><header><div class="w"><img src="logo.webp" alt="Construções Fernandes" width="320" height="86"><nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#planta">Planta</a><a href="#condominios">Residenciais</a><a href="#localizacao">Localização</a><a href="#condicoes">Condições</a><a href="#terreno">Seu terreno</a><a href="#duvidas">Dúvidas</a></nav><a class="btn" href="#simular">Simular</a></div></header>
-<main id="conteudo"><div class="hero"><video id="v" muted loop playsinline preload="none" poster="poster.webp" aria-hidden="true" data-src="obra.mp4"></video>
+<main id="conteudo"><div class="hero"><video id="v" muted loop playsinline webkit-playsinline preload="none" poster="poster.webp" aria-hidden="true" disablepictureinpicture disableremoteplayback data-src="obra.mp4"></video><button id="vp" class="vp" type="button" aria-label="Pausar vídeo de fundo" hidden><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
 <div class="w"><h1><span class="tag">Casas na planta com terreno em Pelotas</span> Realize o sonho da sua casa própria</h1>
 <p style="font-size:22px;margin:0 0 10px"><b>Residenciais Mozart, Harter e Liberdade, a partir de <span style="white-space:nowrap">R$ 199.990,00</span>.</b></p>
 <p>Dê o primeiro passo com apenas 2% de entrada e financie o restante. Mais facilidade e flexibilidade para você realizar o sonho da casa própria!</p>
 <div class="row"><a class="btn" href="#condominios">Quero conhecer as opções</a><a class="ghost" href="#simular">Fazer uma simulação</a></div>
 <p class="note">Sujeito a análise de crédito e disponibilidade. + corretagem. Vídeo meramente ilustrativo.</p></div></div>
-<div class="facts"><div class="w"><a href="#condominios"><b>Casa + terreno</b>Na mesma negociação<i>Ver residenciais →</i></a><a href="#planta"><b>X m²</b>2 dormitórios (planta modelo)<i>Ver a planta →</i></a><a href="#condicoes"><b><span class="n" data-n="2">2</span>% de entrada</b>A partir de, sob análise<i>Ver condições →</i></a><a href="#prazos"><b>3 a <span class="n" data-n="12">12</span> meses</b>Previsão de obra<i>Ver prazos →</i></a></div></div>
+<div class="facts"><div class="w"><a href="#condominios"><b>Casa + terreno</b>Na mesma negociação<i>Ver residenciais →</i></a><a href="#planta"><b>X m²</b>2 dormitórios (planta modelo)<i>Ver a planta →</i></a><a href="#condicoes"><b><span class="n" data-n="2">2</span>% de entrada</b>A partir de, sob análise<i>Ver condições →</i></a><a href="#prazos"><b>3 a <span class="n" data-n="12">12</span> meses</b>Previsão de obra<i>Ver prazos →</i></a><a class="cl" aria-hidden="true" tabindex="-1" href="#condominios"><b>Casa + terreno</b>Na mesma negociação<i>Ver residenciais →</i></a><a class="cl" aria-hidden="true" tabindex="-1" href="#planta"><b>X m²</b>2 dormitórios (planta modelo)<i>Ver a planta →</i></a><a class="cl" aria-hidden="true" tabindex="-1" href="#condicoes"><b>2% de entrada</b>A partir de, sob análise<i>Ver condições →</i></a><a class="cl" aria-hidden="true" tabindex="-1" href="#prazos"><b>3 a 12 meses</b>Previsão de obra<i>Ver prazos →</i></a></div></div>
 <section><div class="w split"><div><h2>Sua casa própria em Pelotas começa aqui</h2></div><div><p>Você adquire uma casa nova construída junto com o terreno, em residenciais de Pelotas, com condições facilitadas para a entrada.</p><p>Uma oportunidade para sair do aluguel, conquistar o primeiro imóvel ou investir em uma casa nova, com acompanhamento em cada etapa.</p><a class="btn" href="https://wa.me/5553992030504?text=Ol%C3%A1%21%20Quero%20saber%20como%20funciona%20a%20compra%20da%20casa%20na%20planta." target="_blank" rel="noopener">Quero saber como funciona</a></div></div></section>
 <section id="projetos" style="padding-top:0"><div class="w"><h2>Projetos de casas na planta</h2><div class="scroller" id="sc" tabindex="0">
 <figure><img src="casa-telhado.webp" alt="Casa térrea na planta com telhado cerâmico, revestimento de pedra e painel de madeira, imagem ilustrativa" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Fachada, modelo com telhado e pedra</figcaption></figure>
@@ -142,8 +167,19 @@ footer{background:var(--m);color:var(--i);padding:48px 24px 100px;font-size:15px
 <script>
 const hd=document.querySelector('header'),sh=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',sh,{passive:true});sh();
 if(!/claude/.test(location.hostname))document.querySelectorAll('.map').forEach(m=>{const f=document.createElement('iframe');f.src=m.dataset.src;f.title=m.dataset.title;f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';m.replaceChildren(f)});
-const v=document.getElementById('v');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){const play=()=>{v.src=v.dataset.src;v.autoplay=true;v.play().catch(()=>{})};document.readyState==='complete'?play():addEventListener('load',play,{once:true})}
+const v=document.getElementById('v'),vp=document.getElementById('vp');
+if(v&&vp){let started=false,manual=false;
+const sd=!!(navigator.connection&&navigator.connection.saveData);
+const ui=()=>{const p=v.paused;vp.classList.toggle('is-paused',p);vp.setAttribute('aria-label',p?'Reproduzir vídeo de fundo':'Pausar vídeo de fundo')};
+const tentar=()=>{if(manual)return;const r=v.play();if(r&&r.catch)r.catch(()=>{})};
+const iniciar=()=>{if(started)return;started=true;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.src=v.dataset.src;v.load();tentar();
+ /* iPhone em modo de baixo consumo e alguns Androids só liberam o vídeo depois de um toque ou rolagem */
+ const gesto=()=>{if(v.paused)tentar();else off()},off=()=>['touchstart','pointerdown','scroll','keydown'].forEach(e=>removeEventListener(e,gesto));
+ ['touchstart','pointerdown','scroll','keydown'].forEach(e=>addEventListener(e,gesto,{passive:true}))};
+['play','pause','playing'].forEach(e=>v.addEventListener(e,ui));
+vp.hidden=false;
+vp.onclick=()=>{if(!started){manual=false;iniciar();return}if(v.paused){manual=false;tentar()}else{manual=true;v.pause()}};
+if(sd){ui();vp.classList.add('is-paused')}else{document.readyState==='complete'?setTimeout(iniciar,0):addEventListener('load',iniciar,{once:true})}}
 // ---- origem da visita (UTM / GCLID) ----
 const ORIG=(()=>{const K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid'];let o={};const p=new URLSearchParams(location.search);K.forEach(k=>{const x=p.get(k);if(x)o[k]=x.slice(0,200)});return o})();
 const clean=t=>String(t||'').replace(/[^\w .\-À-ú]/g,'').slice(0,60);
